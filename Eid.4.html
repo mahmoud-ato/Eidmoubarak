@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>عيد مبارك — Eid Mubarak</title>
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#010006;touch-action:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;z-index:1}
+
+/* ══════════════════════════════════
+   FULL-PAGE UI — premium layout
+══════════════════════════════════ */
+#ui{
+  position:fixed;inset:0;z-index:8;
+  display:flex;flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  pointer-events:none;
+  padding: 0 0 28px;
+}
+
+/* ── TOP SECTION ── */
+.top-ornament{
+  width:100%;
+  display:flex;flex-direction:column;align-items:center;
+  padding-top: clamp(72px, 16vw, 110px); /* clear lanterns */
+  gap:5px;
+}
+
+.top-line{
+  display:flex;align-items:center;gap:10px;
+  width:80%;max-width:340px;
+}
+.tl-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.5))}
+.tl-star{color:rgba(201,168,76,.7);font-size:.7rem}
+
+/* ── HERO CARD ── */
+.hero{
+  display:flex;flex-direction:column;align-items:center;
+  gap:0px;
+  position:relative;
+  padding: 0 20px;
+}
+
+.badge{
+  font-family:'Tajawal',sans-serif;
+  font-size:clamp(.58rem,1.9vw,.72rem);
+  letter-spacing:.35rem;
+  color:rgba(245,224,138,.65);
+  text-transform:uppercase;
+  white-space:nowrap;
+  margin-bottom:2px;
+}
+
+.title-wrap{position:relative;display:inline-block;}
+h1{
+  font-family:'Scheherazade New',serif;
+  font-size:clamp(3.6rem,15vw,7.5rem);
+  background:linear-gradient(170deg,
+    #5a3e08 0%,#c9a84c 25%,#f5e08a 48%,
+    #f0d070 55%,#c9a84c 72%,#6a480a 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 35px rgba(201,168,76,.55))
+         drop-shadow(0 2px 6px rgba(0,0,0,.8));
+  line-height:1.0;margin:0;
+  position:relative;
+}
+/* shimmer sweep on title */
+.title-wrap::after{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,240,160,.18) 50%,transparent 65%);
+  background-size:200% 100%;
+  animation:shimmer 3.5s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.title-underline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,.6) 30%,rgba(245,224,138,.9) 50%,rgba(201,168,76,.6) 70%,transparent);
+  margin-top:2px;
+}
+
+.sub{
+  font-family:'Scheherazade New',serif;
+  font-size:clamp(1.3rem,5.5vw,2.5rem);
+  color:#efe4c8;
+  line-height:1.15;margin:4px 0 0;
+  text-shadow:0 0 20px rgba(201,168,76,.25),0 2px 4px rgba(0,0,0,.6);
+}
+
+/* ── DIVIDER ── */
+.divider{
+  display:flex;align-items:center;gap:10px;
+  width:75%;max-width:300px;
+  margin:8px 0;
+}
+.dv-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.55))}
+.dv-diamond{
+  width:7px;height:7px;background:#c9a84c;
+  transform:rotate(45deg);
+  box-shadow:0 0 8px rgba(201,168,76,.8);
+  flex-shrink:0;
+}
+.dv-diamond.sm{width:4px;height:4px;opacity:.5}
+
+/* ── VERSE / GREETING ── */
+.verse-wrap{
+  display:flex;flex-direction:column;align-items:center;
+  gap:8px;
+  padding:0 24px;
+  max-width:420px;
+  width:100%;
+}
+.verse{
+  font-family:'Scheherazade New',serif;
+  font-size:clamp(1.0rem,4vw,1.5rem);
+  color:rgba(253,246,227,.82);
+  line-height:1.7;
+  text-align:center;
+  text-shadow:0 1px 3px rgba(0,0,0,.5);
+}
+.verse-attr{
+  font-family:'Tajawal',sans-serif;
+  font-size:clamp(.65rem,2.2vw,.78rem);
+  color:rgba(201,168,76,.55);
+  letter-spacing:.1rem;
+}
+
+/* ── STATS ROW ── */
+.stats-row{
+  display:flex;gap:clamp(18px,5vw,36px);
+  align-items:center;
+  justify-content:center;
+  padding:0 20px;
+}
+.stat{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.stat-icon{font-size:clamp(1.1rem,4vw,1.5rem)}
+.stat-label{
+  font-family:'Tajawal',sans-serif;
+  font-size:clamp(.6rem,2vw,.72rem);
+  color:rgba(245,224,138,.6);
+  letter-spacing:.05rem;
+}
+.stat-div{width:1px;height:32px;background:rgba(201,168,76,.2)}
+
+/* ── HINT ── */
+.hint-row{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+}
+.hint-text{
+  font-family:'Tajawal',sans-serif;
+  font-size:clamp(.65rem,2.2vw,.78rem);
+  color:rgba(255,255,255,.45);
+  letter-spacing:.1rem;
+  text-align:center;
+}
+.hint-dots{
+  display:flex;gap:5px;
+}
+.hdot{
+  width:5px;height:5px;border-radius:50%;
+  background:rgba(201,168,76,.4);
+  animation:hpulse 1.8s ease-in-out infinite;
+}
+.hdot:nth-child(2){animation-delay:.3s}
+.hdot:nth-child(3){animation-delay:.6s}
+@keyframes hpulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+
+/* ── CREDIT ── */
+#credit{
+  font-family:'Tajawal',sans-serif;
+  font-size:clamp(.5rem,1.6vw,.64rem);
+  color:rgba(255,255,255,.55);
+  letter-spacing:.12rem;
+  white-space:nowrap;
+  pointer-events:none;
+}
+
+/* ══════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════ */
+.top-line       {opacity:0;animation:fadeUp .9s .25s forwards}
+.badge          {opacity:0;animation:fadeUp .9s .4s forwards}
+h1              {opacity:0;animation:fadeUp 1.1s .55s forwards}
+.title-underline{opacity:0;animation:fadeUp .8s .75s forwards}
+.sub            {opacity:0;animation:fadeUp .9s .85s forwards}
+.divider        {opacity:0;animation:fadeUp .8s .98s forwards}
+.verse          {opacity:0;animation:fadeUp .9s 1.1s forwards}
+.verse-attr     {opacity:0;animation:fadeUp .8s 1.25s forwards}
+.stats-row      {opacity:0;animation:fadeUp .8s 1.38s forwards}
+.hint-row       {opacity:0;animation:fadeUp .8s 1.5s forwards}
+#credit         {opacity:0;animation:fadeUp .8s 1.65s forwards}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* pulse ring on tap */
+.pr{
+  position:fixed;border-radius:50%;
+  border:2px solid rgba(245,224,138,.85);
+  pointer-events:none;z-index:20;
+  transform:translate(-50%,-50%) scale(0);
+  animation:pOut .65s ease forwards;
+}
+@keyframes pOut{to{transform:translate(-50%,-50%) scale(5);opacity:0}}
+
+#touch-layer{position:fixed;inset:0;z-index:10}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<!-- ══ FULL PAGE UI ══════════════════════════════════════════ -->
+<div id="ui">
+
+  <!-- TOP: bismillah + ornament line -->
+  <div class="top-ornament">
+    <div class="top-line">
+      <div class="tl-line"></div>
+      <span class="tl-star">✦</span>
+      <span class="tl-star" style="opacity:.5;font-size:.5rem">✦</span>
+      <span class="tl-star">✦</span>
+      <div class="tl-line" style="transform:scaleX(-1)"></div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge">✦ تهانينا بالمناسبة السعيدة ✦</div>
+    <div class="title-wrap">
+      <h1>عيد مبارك</h1>
+    </div>
+    <div class="title-underline"></div>
+    <p class="sub">كل عام وأنتم بخير</p>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <div class="dv-line"></div>
+    <div class="dv-diamond sm"></div>
+    <div class="dv-diamond"></div>
+    <div class="dv-diamond sm"></div>
+    <div class="dv-line" style="transform:scaleX(-1)"></div>
+  </div>
+
+  <!-- VERSE -->
+  <div class="verse-wrap">
+    <p class="verse">
+      تقبّل الله منّا ومنكم صالح الأعمال<br>
+      وجعل هذا العيد فرحةً وسروراً<br>
+      وأعاده علينا وعليكم بالخير واليُمن
+    </p>
+    <span class="verse-attr">— عيد الفطر المبارك —</span>
+  </div>
+
+  <!-- STATS ROW -->
+  <div class="stats-row">
+    <div class="stat">
+      <span class="stat-icon">🌙</span>
+      <span class="stat-label">رمضان كريم</span>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <span class="stat-icon">⭐</span>
+      <span class="stat-label">ليلة القدر</span>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <span class="stat-icon">🕌</span>
+      <span class="stat-label">عيد مبارك</span>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <span class="stat-icon">🎆</span>
+      <span class="stat-label">احتفالات</span>
+    </div>
+  </div>
+
+  <!-- HINT -->
+  <div class="hint-row">
+    <span class="hint-text">المسّ النجوم والرموز للاحتفال</span>
+    <div class="hint-dots">
+      <div class="hdot"></div>
+      <div class="hdot"></div>
+      <div class="hdot"></div>
+    </div>
+  </div>
+
+  <!-- CREDIT -->
+  <div id="credit">designed by Eng.Mahmoud</div>
+
+</div>
+<!-- ══════════════════════════════════════════════════════════ -->
+
+<div id="touch-layer"></div>
+
+<script>
+'use strict';
+
+// ══════════════════════════════════════════════════════════════
+// WEB AUDIO — أصوات ألعاب نارية حقيقية
+// ══════════════════════════════════════════════════════════════
+let AC = null;
+function ac() {
+  if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+
+function makeNoiseBuf(seconds) {
+  const a = AC, sr = a.sampleRate;
+  const buf = a.createBuffer(1, Math.ceil(sr * seconds), sr);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return buf;
+}
+
+function soundLaunch() {
+  try {
+    const a = ac(), now = a.currentTime;
+    const osc = a.createOscillator(), gain = a.createGain(), dist = a.createWaveShaper();
+    const n = 512, curve = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const x = (i * 2) / n - 1; curve[i] = (Math.PI + 220) * x / (Math.PI + 220 * Math.abs(x)); }
+    dist.curve = curve;
+    osc.connect(dist); dist.connect(gain); gain.connect(a.destination);
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(80, now);
+    osc.frequency.exponentialRampToValueAtTime(2200, now + 0.6);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.15, now + 0.05);
+    gain.gain.setValueAtTime(0.15, now + 0.45);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+    osc.start(now); osc.stop(now + 0.68);
+    const nBuf = makeNoiseBuf(0.6), nSrc = a.createBufferSource(); nSrc.buffer = nBuf;
+    const nHp = a.createBiquadFilter(); nHp.type = 'highpass'; nHp.frequency.value = 4000;
+    const nGain = a.createGain();
+    nSrc.connect(nHp); nHp.connect(nGain); nGain.connect(a.destination);
+    nGain.gain.setValueAtTime(0.04, now);
+    nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+    nSrc.start(now); nSrc.stop(now + 0.65);
+  } catch(e) {}
+}
+
+function soundBoom(vol = 0.55, when = 0) {
+  try {
+    const a = ac(), t = a.currentTime + when;
+    // sub bass
+    const sub = a.createOscillator(), subG = a.createGain();
+    sub.connect(subG); subG.connect(a.destination);
+    sub.type = 'sine';
+    sub.frequency.setValueAtTime(55, t);
+    sub.frequency.exponentialRampToValueAtTime(22, t + 0.45);
+    subG.gain.setValueAtTime(vol * 1.1, t);
+    subG.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+    sub.start(t); sub.stop(t + 0.55);
+    // mid boom
+    const mid = a.createOscillator(), midG = a.createGain();
+    const midLp = a.createBiquadFilter(); midLp.type = 'lowpass'; midLp.frequency.value = 300; midLp.Q.value = 0.8;
+    mid.connect(midLp); midLp.connect(midG); midG.connect(a.destination);
+    mid.type = 'square';
+    mid.frequency.setValueAtTime(120, t);
+    mid.frequency.exponentialRampToValueAtTime(45, t + 0.3);
+    midG.gain.setValueAtTime(vol * 0.5, t);
+    midG.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+    mid.start(t); mid.stop(t + 0.4);
+    // noise burst
+    const sr = a.sampleRate;
+    const nBuf = a.createBuffer(1, Math.ceil(sr * 0.8), sr);
+    const nd = nBuf.getChannelData(0);
+    for (let i = 0; i < nd.length; i++) nd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sr * 0.06));
+    const nSrc = a.createBufferSource(); nSrc.buffer = nBuf;
+    const nLp = a.createBiquadFilter(); nLp.type = 'lowpass'; nLp.frequency.value = 800;
+    const nBp = a.createBiquadFilter(); nBp.type = 'bandpass'; nBp.frequency.value = 200; nBp.Q.value = 0.5;
+    const nG = a.createGain();
+    nSrc.connect(nLp); nLp.connect(nBp); nBp.connect(nG); nG.connect(a.destination);
+    nG.gain.setValueAtTime(vol * 1.4, t);
+    nG.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+    nSrc.start(t); nSrc.stop(t + 0.6);
+    // flash transient
+    const fl = a.createOscillator(), flG = a.createGain();
+    fl.connect(flG); flG.connect(a.destination);
+    fl.type = 'sawtooth';
+    fl.frequency.setValueAtTime(800, t);
+    fl.frequency.exponentialRampToValueAtTime(50, t + 0.08);
+    flG.gain.setValueAtTime(vol * 0.6, t);
+    flG.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+    fl.start(t); fl.stop(t + 0.12);
+  } catch(e) {}
+}
+
+function soundCrackle(when = 0, count = 12) {
+  try {
+    const a = ac(), sr = a.sampleRate;
+    for (let i = 0; i < count; i++) {
+      const t = a.currentTime + when + i * (0.035 + Math.random() * 0.08);
+      const dur = 0.025 + Math.random() * 0.035;
+      const buf = a.createBuffer(1, Math.ceil(sr * dur), sr);
+      const d = buf.getChannelData(0);
+      for (let j = 0; j < d.length; j++) d[j] = (Math.random() * 2 - 1) * Math.exp(-j / (sr * 0.006));
+      const src = a.createBufferSource(); src.buffer = buf;
+      const hp = a.createBiquadFilter(); hp.type = 'highpass';
+      hp.frequency.value = 2500 + Math.random() * 2000;
+      const g = a.createGain();
+      src.connect(hp); hp.connect(g); g.connect(a.destination);
+      g.gain.value = 0.18 + Math.random() * 0.22;
+      src.start(t); src.stop(t + dur + 0.01);
+    }
+  } catch(e) {}
+}
+
+function soundShimmer(when = 0) {
+  try {
+    const a = ac(), t = a.currentTime + when;
+    [1200, 1800, 2400, 3000, 1600, 2100].forEach((f, i) => {
+      const osc = a.createOscillator(), g = a.createGain();
+      osc.connect(g); g.connect(a.destination);
+      osc.type = 'sine';
+      osc.frequency.value = f + (Math.random() - 0.5) * 80;
+      const st = t + i * 0.04;
+      g.gain.setValueAtTime(0.001, st);
+      g.gain.linearRampToValueAtTime(0.06 + Math.random() * 0.04, st + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, st + 0.4 + Math.random() * 0.3);
+      osc.start(st); osc.stop(st + 0.8);
+    });
+  } catch(e) {}
+}
+
+function playFullFirework(big = false) {
+  try {
+    ac();
+    soundLaunch();
+    const delay = 0.6;
+    soundBoom(big ? 0.65 : 0.45, delay);
+    soundCrackle(delay + 0.05, big ? 16 : 10);
+    soundShimmer(delay + 0.08);
+    if (big) { soundBoom(0.4, delay + 0.18); soundCrackle(delay + 0.25, 8); }
+  } catch(e) {}
+}
+
+function playMegaFirework() {
+  playFullFirework(true);
+  setTimeout(() => playFullFirework(true), 380);
+  setTimeout(() => playFullFirework(false), 700);
+}
+
+// ══════════════════════════════════════════════════════════════
+// CANVAS
+// ══════════════════════════════════════════════════════════════
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+let W, H;
+function resize() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+
+// throttle
+let lastFire = 0;
+const COOLDOWN = 380;
+let activeCount = 0;
+const MAX_P = 1800;
+function canFire() {
+  if (Date.now() - lastFire < COOLDOWN) return false;
+  if (activeCount > MAX_P) return false;
+  lastFire = Date.now(); return true;
+}
+
+// pool
+const POOL = 2800;
+const pool = Array.from({length: POOL}, () => ({
+  active: false, x: 0, y: 0, vx: 0, vy: 0,
+  r: 0, g: 0, b: 0, a: 1, size: 1,
+  decay: 0, grav: 0, type: 0, trail: null
+}));
+let pi = 0;
+function getP() {
+  for (let k = 0; k < POOL; k++) {
+    const p = pool[(pi + k) % POOL];
+    if (!p.active) { pi = (pi + k + 1) % POOL; return p; }
+  }
+  return pool[pi++ % POOL];
+}
+
+const PALS = [
+  [[255,220,80],[255,160,40],[255,100,60]],
+  [[100,255,160],[40,210,120],[0,180,80]],
+  [[120,180,255],[60,120,255],[180,80,255]],
+  [[255,110,160],[255,60,100],[220,40,80]],
+  [[255,255,255],[220,240,255],[200,215,255]],
+  [[255,200,80],[255,240,120],[220,160,40]],
+];
+function rP() { return PALS[Math.floor(Math.random() * PALS.length)]; }
+
+function spawnFW(x, y, n = 72) {
+  activeCount = 0; pool.forEach(p => { if (p.active) activeCount++; });
+  if (activeCount > MAX_P) return;
+  const pal = rP(), pal2 = rP();
+  const actual = Math.min(n, MAX_P - activeCount);
+  for (let i = 0; i < actual; i++) {
+    const p = getP();
+    const a = Math.random() * Math.PI * 2, sp = Math.random() * 8 + 1.5;
+    const c = (Math.random() < .5 ? pal : pal2)[Math.floor(Math.random() * 3)];
+    Object.assign(p, { active: true, type: 0, x, y,
+      vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+      r: c[0], g: c[1], b: c[2], a: 1,
+      size: Math.random() * 2.8 + .8,
+      decay: Math.random() * .017 + .011,
+      grav: .11 + Math.random() * .05, trail: [] });
+  }
+  for (let i = 0; i < 10; i++) {
+    const p = getP(); const a = Math.random() * Math.PI * 2;
+    Object.assign(p, { active: true, type: 3, x, y,
+      vx: Math.cos(a) * 3.5, vy: Math.sin(a) * 3.5,
+      r: 255, g: 245, b: 180, a: 1,
+      size: Math.random() * 4 + 2.5, decay: .042, grav: .04, trail: null });
+  }
+}
+
+function spawnStar(sx, sy) {
+  const p = getP();
+  Object.assign(p, { active: true, type: 1, x: sx ?? Math.random() * W, y: sy ?? -10,
+    vx: (Math.random() - .5) * 1.5, vy: Math.random() * 4 + 1.5,
+    r: 255, g: 220 + Math.random() * 35, b: 100 + Math.random() * 80,
+    a: 1, size: Math.random() * 2.5 + .8, decay: .007, grav: .04, trail: null });
+}
+
+function spawnTrail(x, y) {
+  const p = getP();
+  Object.assign(p, { active: true, type: 2, x, y,
+    vx: (Math.random() - .5) * 2, vy: (Math.random() - .5) * 2 - .5,
+    r: 255, g: 200 + Math.random() * 55, b: 50 + Math.random() * 100,
+    a: .8, size: Math.random() * 1.8 + .4, decay: .055, grav: .012, trail: null });
+}
+
+// static stars
+const BGSTARS = Array.from({length: 220}, () => ({
+  x: Math.random() * 3000, y: Math.random() * 2000,
+  r: Math.random() * 1.4 + .2,
+  ph: Math.random() * Math.PI * 2,
+  sp: Math.random() * .025 + .005
+}));
+
+// lanterns
+const LANTS = [
+  {rx:.08,ph:0,  c1:'#c0392b',c2:'#8b1a3a'},
+  {rx:.25,ph:1.2,c1:'#27ae60',c2:'#1a4a2e'},
+  {rx:.5, ph:2.4,c1:'#c9a84c',c2:'#7a5a10'},
+  {rx:.75,ph:.7, c1:'#8e44ad',c2:'#5b2c6f'},
+  {rx:.92,ph:1.9,c1:'#e67e22',c2:'#8b4513'},
+];
+function drawLantern(lx, ly, c1, c2, ang) {
+  ctx.save(); ctx.translate(lx, ly); ctx.rotate(ang);
+  ctx.beginPath(); ctx.moveTo(0, -45); ctx.lineTo(0, 0);
+  ctx.strokeStyle = 'rgba(201,168,76,.5)'; ctx.lineWidth = 1; ctx.stroke();
+  const grd = ctx.createRadialGradient(0, 18, 0, 0, 18, 30);
+  grd.addColorStop(0, c1 + '88'); grd.addColorStop(1, 'transparent');
+  ctx.fillStyle = grd; ctx.beginPath(); ctx.ellipse(0, 18, 26, 34, 0, 0, Math.PI * 2); ctx.fill();
+  const bg = ctx.createLinearGradient(-12, 0, 12, 0);
+  bg.addColorStop(0, c2); bg.addColorStop(.45, c1); bg.addColorStop(1, c2);
+  ctx.fillStyle = bg; ctx.beginPath(); ctx.ellipse(0, 18, 12, 20, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.28)';
+  ctx.beginPath(); ctx.ellipse(-3.5, 10, 2.5, 6.5, -.3, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(0, 38); ctx.lineTo(0, 52);
+  ctx.strokeStyle = c1; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.restore();
+}
+
+function drawMosque() {
+  ctx.fillStyle = 'rgba(5,12,22,.93)';
+  ctx.fillRect(W * .3, H - 85, W * .4, 85);
+  ctx.beginPath(); ctx.arc(W * .5, H - 85, W * .065, Math.PI, 0); ctx.fill();
+  [[.3, 130], [.7, 130]].forEach(([rx, mh]) => {
+    ctx.fillRect(W * rx - 10, H - mh, 20, mh);
+    ctx.beginPath(); ctx.arc(W * rx, H - mh, 10, Math.PI, 0); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(W * rx - 3, H - mh); ctx.lineTo(W * rx, H - mh - 16); ctx.lineTo(W * rx + 3, H - mh); ctx.fill();
+  });
+  ctx.fillStyle = 'rgba(201,168,76,.11)';
+  for (let i = 0; i < 4; i++) {
+    const ax = W * .37 + i * W * .087;
+    ctx.beginPath(); ctx.arc(ax, H - 12, 14, Math.PI, 0); ctx.fill();
+    ctx.fillRect(ax - 14, H - 12, 28, 14);
+  }
+}
+
+function drawMoon(t) {
+  const mx = W * .88, my = H * .1 + Math.sin(t * .3) * 4;
+  const ag = ctx.createRadialGradient(mx, my, 2, mx, my, 58);
+  ag.addColorStop(0, 'rgba(201,168,76,.13)'); ag.addColorStop(1, 'transparent');
+  ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(mx, my, 58, 0, Math.PI * 2); ctx.fill();
+  const mg = ctx.createRadialGradient(mx - 6, my - 8, 2, mx, my, 32);
+  mg.addColorStop(0, '#f5e08a'); mg.addColorStop(1, '#c9a84c');
+  ctx.fillStyle = mg;
+  ctx.beginPath(); ctx.arc(mx, my, 32, 0, Math.PI * 2);
+  ctx.arc(mx + 16, my - 8, 24, 0, Math.PI * 2, true); ctx.fill();
+}
+
+// icons
+const ICONS = [
+  {icon:'🌙', x:.1,  y:.32, sc:1.0},
+  {icon:'⭐', x:.5,  y:.14, sc:1.1},
+  {icon:'🎆', x:.9,  y:.32, sc:1.0},
+  {icon:'✨', x:.1,  y:.65, sc:.95},
+  {icon:'🎇', x:.5,  y:.78, sc:1.2},
+  {icon:'💫', x:.9,  y:.65, sc:.95},
+  {icon:'🌟', x:.25, y:.9,  sc:1.0},
+  {icon:'🎉', x:.75, y:.9,  sc:1.0},
+];
+const ICON_HIT = 65;
+
+function drawIcons(t) {
+  ctx.save();
+  ICONS.forEach((ic, i) => {
+    const x = ic.x * W, y = ic.y * H;
+    const pulse = .65 + Math.sin(t * 1.05 + i * .85) * .28;
+    const sz = Math.min(W, H) * .082 * ic.sc;
+    const floatY = y + Math.sin(t * .75 + i * 1.15) * 6;
+    // glow
+    const gr = ctx.createRadialGradient(x, floatY, 0, x, floatY, sz * 1.4);
+    gr.addColorStop(0, `rgba(255,210,80,${.12 * pulse})`);
+    gr.addColorStop(1, 'transparent');
+    ctx.fillStyle = gr;
+    ctx.beginPath(); ctx.arc(x, floatY, sz * 1.4, 0, Math.PI * 2); ctx.fill();
+    // ring
+    ctx.beginPath(); ctx.arc(x, floatY, sz * .72, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(255,210,80,${.38 * pulse})`;
+    ctx.lineWidth = 1.3; ctx.stroke();
+    // icon
+    ctx.globalAlpha = .72 + pulse * .28;
+    ctx.font = `${sz}px serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(ic.icon, x, floatY);
+    ctx.globalAlpha = 1;
+  });
+  ctx.restore();
+}
+
+function updateParticles() {
+  ctx.save();
+  pool.forEach(p => {
+    if (!p.active) return;
+    p.vy += p.grav; p.vx *= .986;
+    p.x += p.vx; p.y += p.vy; p.a -= p.decay;
+    if (p.a <= 0 || p.y > H + 30 || p.x < -30 || p.x > W + 30) { p.active = false; return; }
+    if (p.type === 0 && p.trail !== null) {
+      p.trail.push({x: p.x, y: p.y});
+      if (p.trail.length > 6) p.trail.shift();
+      if (p.trail.length > 1) {
+        ctx.beginPath(); ctx.moveTo(p.trail[0].x, p.trail[0].y);
+        p.trail.forEach(pt => ctx.lineTo(pt.x, pt.y));
+        ctx.strokeStyle = `rgba(${p.r},${p.g},${p.b},${p.a * .3})`;
+        ctx.lineWidth = p.size * .6; ctx.lineCap = 'round'; ctx.stroke();
+      }
+    }
+    ctx.shadowBlur = p.type === 3 ? 18 : 10;
+    ctx.shadowColor = `rgb(${p.r},${p.g},${p.b})`;
+    ctx.globalAlpha = Math.max(0, p.a);
+    ctx.fillStyle = `rgb(${p.r},${p.g},${p.b})`;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+  });
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+
+function getHitIcon(x, y) {
+  let best = -1, bestD = ICON_HIT;
+  ICONS.forEach((ic, i) => {
+    const d = Math.hypot(x - ic.x * W, y - ic.y * H);
+    if (d < bestD) { bestD = d; best = i; }
+  });
+  return best;
+}
+
+function celebrate(x, y, idx) {
+  if (!canFire()) return;
+  const ring = document.createElement('div');
+  ring.className = 'pr';
+  ring.style.cssText = `left:${x}px;top:${y}px;width:48px;height:48px`;
+  document.body.appendChild(ring);
+  setTimeout(() => ring.remove(), 650);
+  for (let i = 0; i < 8; i++) spawnTrail(x + (Math.random() - .5) * 18, y + (Math.random() - .5) * 18);
+
+  switch (idx) {
+    case 0:
+      playFullFirework();
+      for (let i = 0; i < 20; i++) setTimeout(() => spawnStar(Math.random() * W, -5), i * 55);
+      break;
+    case 1:
+      playFullFirework();
+      for (let i = 0; i < 65; i++) {
+        const p = getP();
+        const a = Math.PI + (Math.random() - .5) * .9, sp = Math.random() * 9 + 3;
+        const c = PALS[1][Math.floor(Math.random() * 3)];
+        Object.assign(p, { active: true, type: 0, x: W / 2, y: H,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          r: c[0], g: c[1], b: c[2], a: 1,
+          size: Math.random() * 2.5 + .8, decay: .011, grav: .12, trail: [] });
+      }
+      break;
+    case 2:
+      playFullFirework(true);
+      spawnFW(x, y, 75);
+      setTimeout(() => spawnFW(x + (Math.random() - .5) * 100, y - 90, 60), 320);
+      break;
+    case 3:
+      playFullFirework();
+      for (let i = 0; i < 4; i++) setTimeout(() => {
+        const a2 = (i / 4) * Math.PI * 2;
+        spawnFW(x + Math.cos(a2) * 65, y + Math.sin(a2) * 45, 55);
+      }, i * 140);
+      break;
+    case 4:
+      playMegaFirework();
+      for (let k = 0; k < 7; k++)
+        setTimeout(() => spawnFW(W * .18 + Math.random() * W * .64, H * .06 + Math.random() * H * .46, 78), k * 170);
+      break;
+    case 5:
+      playFullFirework();
+      for (let i = 0; i < 35; i++) setTimeout(() => spawnStar(Math.random() * W, -5), i * 38);
+      break;
+    case 6:
+      playFullFirework(true);
+      spawnFW(x, y, 72);
+      setTimeout(() => spawnFW(x + 55, y - 75, 58), 260);
+      break;
+    case 7:
+      playFullFirework(true);
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        setTimeout(() => spawnFW(W / 2 + Math.cos(a) * 100, H * .65 + Math.sin(a) * 55, 65), i * 95);
+      }
+      break;
+    default:
+      playFullFirework();
+      spawnFW(x, y, 65);
+  }
+}
+
+const tl = document.getElementById('touch-layer');
+tl.addEventListener('click', e => celebrate(e.clientX, e.clientY, getHitIcon(e.clientX, e.clientY)));
+tl.addEventListener('touchstart', e => {
+  e.preventDefault();
+  Array.from(e.changedTouches).forEach(t => celebrate(t.clientX, t.clientY, getHitIcon(t.clientX, t.clientY)));
+}, { passive: false });
+tl.addEventListener('touchmove', e => {
+  Array.from(e.changedTouches).forEach(t => { if (Math.random() < .25) spawnTrail(t.clientX, t.clientY); });
+}, { passive: true });
+
+// main loop
+let t = 0, autoT = 0;
+function loop() {
+  t += .016; autoT++;
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#010006'); bg.addColorStop(.5, '#040210'); bg.addColorStop(1, '#070312');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalAlpha = .06;
+  const nb = ctx.createRadialGradient(W * .3, H * .3, 10, W * .3, H * .3, W * .38);
+  nb.addColorStop(0, 'rgba(70,15,110,1)'); nb.addColorStop(1, 'transparent');
+  ctx.fillStyle = nb; ctx.fillRect(0, 0, W, H);
+  const nb2 = ctx.createRadialGradient(W * .72, H * .55, 10, W * .72, H * .55, W * .32);
+  nb2.addColorStop(0, 'rgba(15,45,85,1)'); nb2.addColorStop(1, 'transparent');
+  ctx.fillStyle = nb2; ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+  BGSTARS.forEach(s => {
+    s.ph += s.sp;
+    ctx.beginPath(); ctx.arc((s.x / 3000) * W, (s.y / 2000) * H, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(240,210,130,${.2 + Math.sin(s.ph) * .3})`; ctx.fill();
+  });
+  drawMosque();
+  ctx.beginPath(); ctx.moveTo(0, 12);
+  LANTS.forEach(l => ctx.lineTo(l.rx * W, 12 + Math.sin(l.rx * Math.PI) * 10));
+  ctx.lineTo(W, 12);
+  ctx.strokeStyle = 'rgba(201,168,76,.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+  LANTS.forEach(l => drawLantern(l.rx * W, 52, l.c1, l.c2, Math.sin(t * .45 + l.ph) * .13));
+  drawMoon(t);
+  drawIcons(t);
+  updateParticles();
+  if (autoT % 370 === 0) {
+    activeCount = 0; pool.forEach(p => { if (p.active) activeCount++; });
+    if (activeCount < 900) { playFullFirework(); spawnFW(W * .2 + Math.random() * W * .6, H * .07 + Math.random() * H * .42, 65); }
+  }
+  requestAnimationFrame(loop);
+}
+
+setTimeout(() => {
+  for (let i = 0; i < 4; i++)
+    setTimeout(() => { playFullFirework(i === 1 || i === 3); spawnFW(W * .2 + Math.random() * W * .6, H * .06 + Math.random() * H * .4, 70); }, i * 400);
+}, 900);
+
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
